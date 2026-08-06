@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smart Water Guardian AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26">
+          <path d="M12 2C12 2 4 12.5 4 17.5C4 22 7.6 24.5 12 24.5V24.5C16.4 24.5 20 22 20 17.5C20 12.5 12 2 12 2Z"
+                fill="none" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+      </span>
+      <div>
+        <h1>Smart Water Guardian <span class="ai-tag">AI</span></h1>
+        <p class="tagline">Live leak detection &amp; usage forecasting for your home supply</p>
+      </div>
+    </div>
+    <div id="status" class="status ok">Connecting…</div>
+  </header>
+
+  <main class="dashboard">
+
+    <!-- Metric cards -->
+    <section class="metrics">
+      <div class="card metric">
+        <span class="metric-label">Flow rate</span>
+        <span id="flow" class="metric-value">–</span>
+        <span class="metric-sub">expected <span id="expectedFlow">–</span></span>
+      </div>
+      <div class="card metric">
+        <span class="metric-label">Line pressure</span>
+        <span id="pressure" class="metric-value">–</span>
+        <span class="metric-sub">normal range 35–45 psi</span>
+      </div>
+      <div class="card metric">
+        <span class="metric-label">Water quality (TDS)</span>
+        <span id="tds" class="metric-value">–</span>
+        <span class="metric-sub">safe under 300 ppm</span>
+      </div>
+      <div class="card metric">
+        <span class="metric-label">Today's usage</span>
+        <span id="todayUsage" class="metric-value">–</span>
+        <span class="metric-sub">7‑day avg <span id="avgUsage">–</span></span>
+      </div>
+    </section>
+
+    <!-- Chart + Tank -->
+    <section class="mid-grid">
+      <div class="card chart-card">
+        <div class="card-head">
+          <h2>Usage history (last 48h)</h2>
+          <span class="hint">Refreshes every 30s</span>
+        </div>
+        <canvas id="usageChart" height="140"></canvas>
+      </div>
+
+      <div class="card tank-card">
+        <div class="card-head">
+          <h2>Tank reserve</h2>
+        </div>
+        <div class="tank-wrap">
+          <svg id="tankSvg" viewBox="0 0 120 200" class="tank-svg">
+            <defs>
+              <clipPath id="tankClip">
+                <rect x="10" y="10" width="100" height="180" rx="14" />
+              </clipPath>
+              <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4FD1C5"/>
+                <stop offset="100%" stop-color="#1E7C82"/>
+              </linearGradient>
+            </defs>
+            <rect x="10" y="10" width="100" height="180" rx="14" class="tank-outline"/>
+            <g clip-path="url(#tankClip)">
+              <rect id="waterFill" x="10" y="190" width="100" height="0" fill="url(#waterGrad)"/>
+              <path id="wave" d="M10,190 Q 30,185 50,190 T 90,190 T 110,190 V 190 H 10 Z" fill="#6FE0D4" opacity="0.55"/>
+            </g>
+          </svg>
+          <div class="tank-readout">
+            <span id="tank" class="tank-value">–%</span>
+            <span class="metric-sub">estimated reserve</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alerts + Prediction -->
+    <section class="bottom-grid">
+      <div class="card alerts-card">
+        <div class="card-head">
+          <h2>Guardian alerts</h2>
+          <span class="hint">Rule + ML based anomaly detection</span>
+        </div>
+        <ul id="alertList" class="alert-list">
+          <li class="no-alert">Checking sensors…</li>
+        </ul>
+      </div>
+
+      <div class="card predict-card">
+        <div class="card-head">
+          <h2>Ask the predictor</h2>
+        </div>
+        <p class="predict-copy">Pick an hour to see how much water the model expects your home to use.</p>
+        <div class="predict-controls">
+          <input id="hourSlider" type="range" min="0" max="23" value="12" />
+          <span id="hourLabel" class="mono">12:00</span>
+        </div>
+        <div class="predict-result">
+          <span class="metric-label">Predicted usage</span>
+          <span id="predictedValue" class="metric-value">–</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    Built for the hackathon demo · Simulated smart-meter data · Flask + scikit-learn backend
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.3/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
